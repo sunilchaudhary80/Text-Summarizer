@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Summarizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Text Summarizer</h1>
+        <p>Paste or write your text and get a short summary instantly.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Input -->
+        <section class="card">
+            <div class="card-head">
+                <h2>Your Text</h2>
+                <span id="input-count" class="count">0 words</span>
+            </div>
+
+            <textarea id="input-text" placeholder="Paste or type your text here (minimum 30 words)..."></textarea>
+
+            <div class="controls">
+                <div class="control">
+                    <label for="length">Summary length</label>
+                    <select id="length">
+                        <option value="short">Short</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="long">Long</option>
+                    </select>
+                </div>
+
+                <div class="buttons">
+                    <button id="clear-btn" type="button" class="secondary">Clear</button>
+                    <button id="summarize-btn" type="button">Summarize</button>
+                </div>
+            </div>
+
+            <p id="error" class="error" hidden></p>
+        </section>
+
+        <!-- Output -->
+        <section class="card">
+            <div class="card-head">
+                <h2>Summary</h2>
+                <button id="copy-btn" type="button" class="secondary small" disabled>Copy</button>
+            </div>
+
+            <div id="loader" class="loader" hidden>Summarizing...</div>
+            <div id="output" class="output">Your summary will appear here.</div>
+
+            <div class="stats" id="stats" hidden>
+                <div><span id="orig-words">0</span><small>Original words</small></div>
+                <div><span id="sum-words">0</span><small>Summary words</small></div>
+                <div><span id="reduction">0%</span><small>Reduced</small></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Text Summarizer | HTML, CSS, JavaScript, Node.js &amp; Express</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
